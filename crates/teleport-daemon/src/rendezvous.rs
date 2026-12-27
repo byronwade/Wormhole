@@ -503,13 +503,11 @@ fn detect_local_addresses() -> Vec<SocketAddr> {
         }
     }
 
-    // Also add common private network addresses if they're bound
-    for port in [QUIC_PORT] {
-        if let Ok(socket) = UdpSocket::bind(format!("0.0.0.0:{}", port)) {
-            if let Ok(local) = socket.local_addr() {
-                if !addrs.contains(&local) {
-                    addrs.push(local);
-                }
+    // Also add the default QUIC port if it is bound on a local interface
+    if let Ok(socket) = UdpSocket::bind(format!("0.0.0.0:{}", QUIC_PORT)) {
+        if let Ok(local) = socket.local_addr() {
+            if !addrs.contains(&local) {
+                addrs.push(local);
             }
         }
     }
