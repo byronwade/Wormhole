@@ -690,6 +690,19 @@ cargo build --release --bin wormhole-signal
 
 ## Development
 
+### Web application
+
+`apps/web` is the public marketing, downloads and documentation site. It uses TanStack Start, React 19, Vite and Tailwind CSS v4 on one Cloudflare Worker named `wormhole`. Pages are server-rendered and split by route. The optional Three.js preview loads only when opened.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm --filter @wormhole/web dev
+pnpm --filter @wormhole/web build
+```
+
+See [the web engineering guide](apps/web/README.md) for architecture, checks, bundle verification, local preview and Cloudflare deployment. Web development runs independently of the native applications.
+
+
 ### Building
 
 ```bash

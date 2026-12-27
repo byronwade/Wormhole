@@ -1,7 +1,5 @@
-"use client";
-
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 import { Apple, ArrowRight, Monitor, Terminal } from "lucide-react";
 import type { DownloadPlatform } from "@/lib/releases";
 
@@ -59,7 +57,7 @@ export function DownloadHubClient({
             <Icon className="size-4" aria-hidden="true" />
             <span>{primary.downloadLabel}</span>
           </a>
-          <Link href={primary.href} className="site-btn site-btn--ghost">
+          <Link to={primary.href} className="site-btn site-btn--ghost">
             All {primary.title} options
           </Link>
           {primary.sizeLabel && (
@@ -69,7 +67,7 @@ export function DownloadHubClient({
           )}
         </>
       ) : (
-        <Link href="/docs/quickstart" className="site-btn site-btn--ghost">
+        <Link to="/docs/quickstart" className="site-btn site-btn--ghost">
           Quick start
           <ArrowRight className="size-4" aria-hidden="true" />
         </Link>

@@ -137,24 +137,6 @@ export function primaryDesktopAsset(
   return desktopAssets(release, platform)[0] ?? null;
 }
 
-export async function fetchLatestRelease(): Promise<GitHubRelease> {
-  try {
-    const res = await fetch(RELEASES_API, {
-      headers: {
-        Accept: "application/vnd.github+json",
-        "User-Agent": "Wormhole-Web",
-      },
-      next: { revalidate: 300 },
-    });
-    if (!res.ok) return FALLBACK_RELEASE;
-    const data = (await res.json()) as GitHubRelease;
-    if (!data?.assets?.length) return FALLBACK_RELEASE;
-    return data;
-  } catch {
-    return FALLBACK_RELEASE;
-  }
-}
-
 export function formatBytes(bytes: number): string {
   if (bytes === 0) return "0\u00A0B";
   const k = 1024;

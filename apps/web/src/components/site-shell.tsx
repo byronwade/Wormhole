@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 import { LogoMark } from "@/components/logo-mark";
 import { SiteNav } from "@/components/site-nav";
 
@@ -21,12 +21,12 @@ export function SiteShell({
           </div>
           <p className="site-footer__tag">Mount any folder. Any computer. No setup.</p>
           <div className="site-footer__links">
-            <Link href="/download">Download</Link>
-            <Link href="/for">Who it’s for</Link>
-            <Link href="/docs">Docs</Link>
-            <Link href="/pricing">Pricing</Link>
-            <Link href="/changelog">Changelog</Link>
-            <Link href="/about">About</Link>
+            <Link to="/download">Download</Link>
+            <Link to="/for">Who it’s for</Link>
+            <Link to="/docs">Docs</Link>
+            <Link to="/pricing">Pricing</Link>
+            <Link to="/changelog">Changelog</Link>
+            <Link to="/about">About</Link>
             <a
               href="https://github.com/byronwade/Wormhole"
               target="_blank"

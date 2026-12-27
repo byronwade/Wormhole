@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
 
 type Crumb = { label: string; href?: string };
@@ -31,7 +31,7 @@ export function DocsHeader({
           {trail.map((item, i) => (
             <span key={`${item.label}-${i}`}>
               {i > 0 ? <span aria-hidden="true"> / </span> : null}
-              {item.href ? <Link href={item.href}>{item.label}</Link> : <span>{item.label}</span>}
+              {item.href ? <Link to={item.href}>{item.label}</Link> : <span>{item.label}</span>}
             </span>
           ))}
         </p>
@@ -116,7 +116,7 @@ export function DocsLinkGrid({
   return (
     <div className="docs-home__grid">
       {items.map((item) => (
-        <Link key={item.href} href={item.href} className="docs-home__card">
+        <Link key={item.href} to={item.href} className="docs-home__card">
           <h2>{item.title}</h2>
           <p>{item.description ?? item.desc}</p>
         </Link>
