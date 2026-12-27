@@ -176,9 +176,13 @@ impl SessionManager {
             )));
         }
 
-        let id = req
-            .id
-            .unwrap_or_else(|| format!("host-{}", chrono::Utc::now().timestamp_millis()));
+        let id = req.id.unwrap_or_else(|| {
+            let ms = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap_or_default()
+                .as_millis();
+            format!("host-{ms}")
+        });
 
         {
             let hosts = self.hosts.lock().await;
@@ -318,9 +322,13 @@ impl SessionManager {
         &self,
         req: StartMountRequest,
     ) -> Result<MountSessionInfo, SessionError> {
-        let id = req
-            .id
-            .unwrap_or_else(|| format!("mount-{}", chrono::Utc::now().timestamp_millis()));
+        let id = req.id.unwrap_or_else(|| {
+            let ms = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap_or_default()
+                .as_millis();
+            format!("mount-{ms}")
+        });
 
         {
             let mounts = self.mounts.lock().await;

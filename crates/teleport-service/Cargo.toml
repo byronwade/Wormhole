@@ -21,7 +21,6 @@ tracing = { workspace = true }
 tracing-subscriber = { workspace = true }
 hostname = { workspace = true }
 directories = { workspace = true }
-chrono = { workspace = true }
 hex = { workspace = true }
 clap = { workspace = true }
 libc = { workspace = true }
