@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "wormhole",
+  "compatibility_date": "2026-12-26",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "main": "@tanstack/react-start/server-entry",
+  "placement": { "mode": "smart" },
+  "observability": { "logs": { "enabled": true } }
+}

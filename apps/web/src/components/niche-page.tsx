@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { SiteShell } from "@/components/site-shell";
 import { JsonLd } from "@/components/json-ld";
@@ -32,11 +32,11 @@ export function NicheMarketingPage({ niche }: { niche: NichePage }) {
         <h1>{niche.headline}</h1>
         <p className="site-niche-hero__lede">{niche.lede}</p>
         <div className="site-hero__cta">
-          <Link href="/download" className="site-btn">
+          <Link to="/download" className="site-btn">
             Download free
             <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
-          <Link href="/docs/quickstart" className="site-btn site-btn--ghost">
+          <Link to="/docs/quickstart" className="site-btn site-btn--ghost">
             Quick start
           </Link>
         </div>
@@ -80,7 +80,7 @@ export function NicheMarketingPage({ niche }: { niche: NichePage }) {
         <ul className="site-audience-list">
           {NICHES.filter((n) => n.slug !== niche.slug).map((n) => (
             <li key={n.slug}>
-              <Link href={`/for/${n.slug}`}>
+              <Link to="/for/$slug" params={{ slug: n.slug }}>
                 <span>{n.navLabel}</span>
                 <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
@@ -93,10 +93,10 @@ export function NicheMarketingPage({ niche }: { niche: NichePage }) {
         <h2>Mount the folder. Skip the upload.</h2>
         <p>Free core. Open source. End-to-end encrypted.</p>
         <div className="site-hero__cta">
-          <Link href="/download" className="site-btn">
+          <Link to="/download" className="site-btn">
             Download Wormhole
           </Link>
-          <Link href="/pricing" className="site-btn site-btn--ghost">
+          <Link to="/pricing" className="site-btn site-btn--ghost">
             See pricing
           </Link>
         </div>

@@ -1,7 +1,5 @@
-"use client";
-
 import { useState } from "react";
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 import { Github } from "lucide-react";
 import { LogoMark } from "@/components/logo-mark";
 
@@ -23,7 +21,7 @@ export function SiteNav({
   return (
     <header className="site-nav">
       <div className="site-nav__inner">
-        <Link href="/" className="site-brand" aria-label="Wormhole home">
+        <Link to="/" className="site-brand" aria-label="Wormhole home">
           <LogoMark className="size-7 text-ink" />
           <span className="site-brand__name">Wormhole</span>
         </Link>
@@ -32,7 +30,7 @@ export function SiteNav({
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
-              href={link.href}
+              to={link.href}
               aria-current={
                 link.activeKey && active === link.activeKey ? "page" : undefined
               }
@@ -52,7 +50,7 @@ export function SiteNav({
             <Github className="size-4" aria-hidden="true" />
             <span className="sr-only">GitHub</span>
           </a>
-          <Link href="/download" className="site-btn site-btn--small">
+          <Link to="/download" className="site-btn site-btn--small">
             Download
           </Link>
           <button
@@ -75,7 +73,7 @@ export function SiteNav({
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
-              href={link.href}
+              to={link.href}
               aria-current={
                 link.activeKey && active === link.activeKey ? "page" : undefined
               }
@@ -84,7 +82,7 @@ export function SiteNav({
               {link.label}
             </Link>
           ))}
-          <Link href="/download" onClick={() => setMenuOpen(false)}>
+          <Link to="/download" onClick={() => setMenuOpen(false)}>
             Download
           </Link>
           <a

@@ -1,7 +1,7 @@
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 import { Apple, ArrowRight, Monitor, Terminal } from "lucide-react";
 import {
-  fetchLatestRelease,
+  type GitHubRelease,
   formatBytes,
   primaryDesktopAsset,
   type DownloadPlatform,
@@ -38,8 +38,7 @@ const platforms: {
   },
 ];
 
-export async function DownloadHub() {
-  const release = await fetchLatestRelease();
+export function DownloadHub({ release }: { release: GitHubRelease }) {
   const primaries = Object.fromEntries(
     platforms.map((p) => [p.id, primaryDesktopAsset(release, p.id)]),
   ) as Record<DownloadPlatform, ReturnType<typeof primaryDesktopAsset>>;
@@ -87,7 +86,7 @@ export async function DownloadHub() {
                 </p>
               ) : (
                 <p className="dl-card__asset">
-                  <Link href={p.href} className="dl-card__link">
+                  <Link to={p.href} className="dl-card__link">
                     See options
                     <ArrowRight className="size-3.5" aria-hidden="true" />
                   </Link>

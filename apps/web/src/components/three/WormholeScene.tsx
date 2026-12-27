@@ -1,7 +1,5 @@
-"use client";
-
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { useRef, useMemo } from "react";
+import { useRef, useMemo, useEffect, useState } from "react";
 import * as THREE from "three";
 
 // Raymarched wormhole tunnel - flying through a 3D tunnel
@@ -177,7 +175,7 @@ const wormholeFragmentShader = `
   }
 `;
 
-function WormholeShader() {
+function WormholeShader({ reducedMotion }: { reducedMotion: boolean }) {
   const meshRef = useRef<THREE.Mesh>(null);
   const { size } = useThree();
 
@@ -192,7 +190,7 @@ function WormholeShader() {
   useFrame((state) => {
     if (meshRef.current) {
       const material = meshRef.current.material as THREE.ShaderMaterial;
-      material.uniforms.u_time.value = state.clock.elapsedTime;
+      material.uniforms.u_time.value = reducedMotion ? 3 : state.clock.elapsedTime;
       material.uniforms.u_resolution.value.set(
         state.gl.domElement.width,
         state.gl.domElement.height
@@ -215,9 +213,18 @@ function WormholeShader() {
 }
 
 export default function WormholeScene() {
+  const [reducedMotion, setReducedMotion] = useState(true);
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
   return (
     <div className="absolute inset-0 z-0">
       <Canvas
+        frameloop={reducedMotion ? "demand" : "always"}
         camera={{ position: [0, 0, 1] }}
         dpr={1}
         gl={{
@@ -227,7 +234,7 @@ export default function WormholeScene() {
         }}
         style={{ background: "var(--wormhole-off-black)" }}
       >
-        <WormholeShader />
+        <WormholeShader reducedMotion={reducedMotion} />
       </Canvas>
       {/* Subtle blur for softer feel */}
       <div

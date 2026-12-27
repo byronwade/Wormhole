@@ -1,11 +1,11 @@
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 import { Apple, ArrowRight, Monitor, Terminal } from "lucide-react";
 import { SiteShell } from "@/components/site-shell";
 import { CopyLine } from "@/components/copy-line";
 import {
   cliAssets,
   desktopAssets,
-  fetchLatestRelease,
+  type GitHubRelease,
   formatBytes,
   primaryDesktopAsset,
   RELEASES_PAGE,
@@ -76,14 +76,15 @@ const copy: Record<
   },
 };
 
-export async function DownloadPlatformPage({
+export function DownloadPlatformPage({
   platform,
+  release,
 }: {
   platform: DownloadPlatform;
+  release: GitHubRelease;
 }) {
   const meta = copy[platform];
   const Icon = meta.icon;
-  const release = await fetchLatestRelease();
   const desktop = desktopAssets(release, platform);
   const cli = cliAssets(release, platform);
   const primary = primaryDesktopAsset(release, platform);
@@ -195,11 +196,11 @@ export async function DownloadPlatformPage({
           {meta.other.map((o, i) => (
             <span key={o.href}>
               {i > 0 ? (i === meta.other.length - 1 ? ", and " : ", ") : ""}
-              <Link href={o.href}>{o.label}</Link>
+              <Link to={o.href}>{o.label}</Link>
             </span>
           ))}
           . Need help? See the{" "}
-          <Link href="/docs/installation">installation docs</Link>.
+          <Link to="/docs/installation">installation docs</Link>.
         </p>
       </section>
     </SiteShell>

@@ -1,6 +1,4 @@
-"use client";
-
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import {
   Apple,
@@ -12,6 +10,7 @@ import {
 } from "lucide-react";
 import { LogoMark } from "@/components/logo-mark";
 import { NICHES } from "@/lib/site";
+import { ScenePreview } from "@/components/scene-preview";
 
 type Platform = "mac" | "windows" | "linux" | "unknown";
 
@@ -141,7 +140,7 @@ export function HomePage() {
     <div className="site">
       <header className="site-nav">
         <div className="site-nav__inner">
-          <Link href="/" className="site-brand" aria-label="Wormhole home">
+          <Link to="/" className="site-brand" aria-label="Wormhole home">
             <LogoMark className="size-7 text-ink" />
             <span className="site-brand__name">Wormhole</span>
           </Link>
@@ -150,7 +149,7 @@ export function HomePage() {
             <a href="#how">How</a>
             <a href="#who">Who it’s for</a>
             <a href="#shift">Why</a>
-            <Link href="/docs">Docs</Link>
+            <Link to="/docs">Docs</Link>
             <a href="#faq">FAQ</a>
           </nav>
 
@@ -195,13 +194,13 @@ export function HomePage() {
             <a href="#shift" onClick={() => setMenuOpen(false)}>
               Why
             </a>
-            <Link href="/docs" onClick={() => setMenuOpen(false)}>
+            <Link to="/docs" onClick={() => setMenuOpen(false)}>
               Docs
             </Link>
             <a href="#faq" onClick={() => setMenuOpen(false)}>
               FAQ
             </a>
-            <Link href="/download" onClick={() => setMenuOpen(false)}>
+            <Link to="/download" onClick={() => setMenuOpen(false)}>
               Download
             </Link>
             <a
@@ -243,6 +242,7 @@ export function HomePage() {
           <p className="site-hero__proof">
             Free core · Open source · E2E encrypted · Mac, Windows, Linux
           </p>
+          <ScenePreview />
         </div>
       </section>
 
@@ -298,7 +298,7 @@ export function HomePage() {
         </div>
         <div className="site-audience site-section--band-inner">
           {NICHES.map((n) => (
-            <Link key={n.slug} href={`/for/${n.slug}`} className="site-audience__card">
+            <Link key={n.slug} to="/for/$slug" params={{ slug: n.slug }} className="site-audience__card">
               <span className="site-audience__label">{n.navLabel}</span>
               <strong>{n.headline}</strong>
               <span className="site-audience__more">
@@ -327,7 +327,7 @@ export function HomePage() {
           ))}
         </div>
         <p className="site-pillars__more">
-          <Link href="/docs/features">How the three pillars work →</Link>
+          <Link to="/docs/features">How the three pillars work →</Link>
         </p>
       </section>
 
@@ -407,7 +407,7 @@ export function HomePage() {
             {mounted && <PlatformIcon platform={platform} />}
             <span>{primaryLabel}</span>
           </a>
-          <Link href="/docs/quickstart" className="site-btn site-btn--ghost">
+          <Link to="/docs/quickstart" className="site-btn site-btn--ghost">
             Quick start
           </Link>
         </div>
@@ -434,12 +434,12 @@ export function HomePage() {
             Mount any folder. Any computer. No setup.
           </p>
           <div className="site-footer__links">
-            <Link href="/download">Download</Link>
-            <Link href="/for">Who it’s for</Link>
-            <Link href="/docs">Docs</Link>
-            <Link href="/pricing">Pricing</Link>
-            <Link href="/changelog">Changelog</Link>
-            <Link href="/about">About</Link>
+            <Link to="/download">Download</Link>
+            <Link to="/for">Who it’s for</Link>
+            <Link to="/docs">Docs</Link>
+            <Link to="/pricing">Pricing</Link>
+            <Link to="/changelog">Changelog</Link>
+            <Link to="/about">About</Link>
             <a
               href={`https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}`}
               target="_blank"
