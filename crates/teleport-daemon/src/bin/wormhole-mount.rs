@@ -434,7 +434,7 @@ mod windows_impl {
         params.filesystem_name("Wormhole");
         params.prefix(&cli.mount_point);
 
-        match FileSystemHost::new(params, fs) {
+        match FileSystemHost::<_>::new(params, fs) {
             Ok(mut host) => {
                 // Mount the filesystem
                 if let Err(e) = host.mount(&cli.mount_point) {
