@@ -38,7 +38,7 @@ fuser = { version = "0.16", features = ["libfuse"] }
 # WinFSP filesystem (Windows-only)
 # Note: winfsp provides Windows filesystem support similar to FUSE
 # Licensed under GPL-3.0 with FLOSS exception (compatible with MIT/Apache-2.0)
-winfsp = "0.13"
+winfsp = "=0.13.1+winfsp-2.1"
 
 # Serialization
 serde = { version = "1.0", features = ["derive"] }
@@ -73,7 +73,7 @@ bytes = "1.5"
 futures = "0.3"
 parking_lot = "0.12"
 dashmap = "6.1"
-lru = "0.16"
+lru = "0.18"
 libc = "0.2"
 directories = "6.0"
 sha2 = "0.10"
@@ -99,9 +99,6 @@ reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"
 
 # Version comparison
 semver = "1.0"
-
-# Date/time
-chrono = { version = "0.4", default-features = false, features = ["std", "clock"] }
 
 # Testing
 tempfile = "3.10"

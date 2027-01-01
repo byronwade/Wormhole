@@ -427,9 +427,7 @@ fn random_hex(bytes: usize) -> String {
     let mut out = String::with_capacity(bytes * 2);
     let mut state = hasher.finish();
     for _ in 0..bytes {
-        state = state
-            .wrapping_mul(6364136223846793005)
-            .wrapping_add(1);
+        state = state.wrapping_mul(6364136223846793005).wrapping_add(1);
         out.push_str(&format!("{:02x}", (state >> 56) as u8));
     }
     out

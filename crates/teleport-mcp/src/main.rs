@@ -11,7 +11,7 @@ use std::sync::Arc;
 use anyhow::Result;
 use rmcp::{
     handler::server::wrapper::Parameters,
-    model::{ServerCapabilities, ServerInfo},
+    model::{ServerCapabilities, ServerConfig},
     schemars, tool, tool_handler, tool_router, ServerHandler, ServiceExt,
 };
 use serde::Deserialize;
@@ -247,8 +247,8 @@ impl WormholeMcp {
 
 #[tool_handler(router = self.tool_router)]
 impl ServerHandler for WormholeMcp {
-    fn get_info(&self) -> ServerInfo {
-        ServerInfo::new(ServerCapabilities::builder().enable_tools().build())
+    fn get_info(&self) -> ServerConfig {
+        ServerConfig::new(ServerCapabilities::builder().enable_tools().build())
             .with_instructions(
                 "Wormhole P2P filesystem tools. Prefer data_plane_only mounts in headless environments. Use host_start then probe_remote/mount_start against 127.0.0.1:<port>.",
             )

@@ -71,7 +71,6 @@ url = "2.5"
 # Update checker
 reqwest = { workspace = true }
 semver = { workspace = true }
-chrono = { workspace = true }
 
 # FUSE filesystem (Unix-only - Linux, macOS)
 [target.'cfg(unix)'.dependencies]

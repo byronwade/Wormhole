@@ -545,10 +545,9 @@ pub async fn stop_hosting_by_id(
         if handles.is_empty() {
             state.lan.stop_announce();
         } else if let Some((_, remaining)) = handles.iter().next() {
-            let _ = state.lan.start_announce(
-                remaining.info.join_code.clone(),
-                remaining.info.port,
-            );
+            let _ = state
+                .lan
+                .start_announce(remaining.info.join_code.clone(), remaining.info.port);
         }
         drop(handles);
         refresh_tray_menu(&app, state.inner()).await;
